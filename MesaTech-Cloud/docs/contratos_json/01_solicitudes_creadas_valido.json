@@ -1,0 +1,11 @@
+{
+  "eventId": "evt-sol-demo-001",
+  "eventType": "SOLICITUD_CREADA",
+  "occurredAt": "2026-12-04T18:00:00Z",
+  "solicitudId": 101,
+  "titulo": "Caida de enlace VPN sucursal norte",
+  "categoriaId": 3,
+  "prioridadId": 3,
+  "prioridadNombre": "ALTA",
+  "prioridadNivel": 3
+}

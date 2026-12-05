@@ -10,6 +10,9 @@ import com.mesatech.cloud.solicitudes.entity.Prioridad;
 import com.mesatech.cloud.solicitudes.entity.Solicitud;
 import com.mesatech.cloud.solicitudes.entity.Usuario;
 import com.mesatech.cloud.solicitudes.exception.ApiException;
+import com.mesatech.cloud.solicitudes.kafka.SolicitudCreadaEvent;
+import com.mesatech.cloud.solicitudes.kafka.SolicitudEstadoCambiadoEvent;
+import com.mesatech.cloud.solicitudes.kafka.SolicitudesKafkaProducer;
 import com.mesatech.cloud.solicitudes.repository.CategoriaRepository;
 import com.mesatech.cloud.solicitudes.repository.PrioridadRepository;
 import com.mesatech.cloud.solicitudes.repository.SolicitudRepository;
@@ -19,9 +22,11 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class SolicitudService {
@@ -29,15 +34,18 @@ public class SolicitudService {
     private final UsuarioRepository usuarioRepository;
     private final CategoriaRepository categoriaRepository;
     private final PrioridadRepository prioridadRepository;
+    private final SolicitudesKafkaProducer kafkaProducer;
 
     public SolicitudService(SolicitudRepository solicitudRepository,
                             UsuarioRepository usuarioRepository,
                             CategoriaRepository categoriaRepository,
-                            PrioridadRepository prioridadRepository) {
+                            PrioridadRepository prioridadRepository,
+                            SolicitudesKafkaProducer kafkaProducer) {
         this.solicitudRepository = solicitudRepository;
         this.usuarioRepository = usuarioRepository;
         this.categoriaRepository = categoriaRepository;
         this.prioridadRepository = prioridadRepository;
+        this.kafkaProducer = kafkaProducer;
     }
 
     public List<SolicitudDto> getSolicitudes() {
@@ -89,7 +97,19 @@ public class SolicitudService {
         solicitud.setFechaCreacion(LocalDateTime.now());
         solicitud.setFechaActualizacion(LocalDateTime.now());
 
-        return toDto(solicitudRepository.save(solicitud));
+        Solicitud guardada = solicitudRepository.save(solicitud);
+        kafkaProducer.publicarSolicitudCreada(new SolicitudCreadaEvent(
+                "evt-sol-" + UUID.randomUUID().toString().substring(0, 8),
+                "SOLICITUD_CREADA",
+                Instant.now(),
+                guardada.getId(),
+                guardada.getTitulo(),
+                categoria.getId(),
+                prioridad.getId(),
+                prioridad.getNombre(),
+                prioridad.getNivel()
+        ));
+        return toDto(guardada);
     }
 
     private Usuario crearUsuarioCliente(String email) {
@@ -106,13 +126,24 @@ public class SolicitudService {
         Solicitud solicitud = solicitudRepository.findById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Solicitud no encontrada"));
 
+        EstadoSolicitud estadoAnterior = solicitud.getEstado();
         EstadoSolicitud nuevoEstado = request.getEstado();
-        validarTransicion(solicitud.getEstado(), nuevoEstado);
+        validarTransicion(estadoAnterior, nuevoEstado);
 
         solicitud.setEstado(nuevoEstado);
         solicitud.setFechaActualizacion(LocalDateTime.now());
         solicitud.setObservacion(request.getObservacion());
-        return toDto(solicitudRepository.save(solicitud));
+        Solicitud guardada = solicitudRepository.save(solicitud);
+        kafkaProducer.publicarEstadoCambiado(new SolicitudEstadoCambiadoEvent(
+                "evt-est-" + UUID.randomUUID().toString().substring(0, 8),
+                "SOLICITUD_ESTADO_CAMBIADO",
+                Instant.now(),
+                guardada.getId(),
+                estadoAnterior.name(),
+                nuevoEstado.name(),
+                request.getObservacion()
+        ));
+        return toDto(guardada);
     }
 
     @Transactional

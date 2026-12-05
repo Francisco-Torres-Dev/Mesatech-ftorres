@@ -1,0 +1,9 @@
+{
+  "eventId": "evt-pri-demo-001",
+  "eventType": "PRIORIDAD_NOMBRE_CAMBIADO",
+  "occurredAt": "2026-12-04T18:02:00Z",
+  "prioridadId": 3,
+  "nombreAnterior": "ALTA",
+  "nombreNuevo": "URGENCIA_CRITICA",
+  "nivel": 3
+}

@@ -1,0 +1,9 @@
+{
+  "eventId": "evt-est-err-001",
+  "eventType": "SOLICITUD_ESTADO_CAMBIADO",
+  "occurredAt": "2026-12-04T18:01:05Z",
+  "solicitudId": 101,
+  "estadoAnterior": "EN_PROCESO",
+  "estadoNuevo": "ARCHIVADA_INEXISTENTE",
+  "observacion": "Estado fuera del dominio permitido"
+}

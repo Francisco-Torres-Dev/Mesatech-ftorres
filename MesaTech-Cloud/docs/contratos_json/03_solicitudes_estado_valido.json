@@ -1,0 +1,9 @@
+{
+  "eventId": "evt-est-demo-001",
+  "eventType": "SOLICITUD_ESTADO_CAMBIADO",
+  "occurredAt": "2026-12-04T18:01:00Z",
+  "solicitudId": 101,
+  "estadoAnterior": "EN_PROCESO",
+  "estadoNuevo": "RESUELTA",
+  "observacion": "Tunel IPsec restablecido y validado"
+}

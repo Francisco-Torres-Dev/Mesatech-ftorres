@@ -1,0 +1,11 @@
+{
+  "eventId": "evt-sol-err-001",
+  "eventType": "SOLICITUD_CREADA",
+  "occurredAt": "2026-12-04T18:00:05Z",
+  "solicitudId": -5,
+  "titulo": "Caida de enlace VPN",
+  "categoriaId": 3,
+  "prioridadId": 3,
+  "prioridadNombre": "URGENTE_NO_EXISTE",
+  "prioridadNivel": 9
+}

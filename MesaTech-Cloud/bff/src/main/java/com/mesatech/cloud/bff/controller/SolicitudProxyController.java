@@ -165,4 +165,29 @@ public class SolicitudProxyController {
                 .toBodilessEntity();
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/solicitudes/seguimiento")
+    public Object getSeguimientoAtencion() {
+        return restClient.get().uri("/v1/solicitudes/seguimiento").retrieve().body(Object.class);
+    }
+
+    @GetMapping("/solicitudes/historial-kafka")
+    public Object getHistorialKafka() {
+        return restClient.get().uri("/v1/solicitudes/historial-kafka").retrieve().body(Object.class);
+    }
+
+    @GetMapping("/solicitudes/rechazos-kafka")
+    public Object getSolicitudesRechazosKafka() {
+        return restClient.get().uri("/v1/solicitudes/rechazos-kafka").retrieve().body(Object.class);
+    }
+
+    @GetMapping("/catalogo/auditoria-prioridades")
+    public Object getAuditoriaPrioridades() {
+        return catalogoClient.get().uri("/v1/catalogo/auditoria-prioridades").retrieve().body(Object.class);
+    }
+
+    @GetMapping("/catalogo/rechazos-kafka")
+    public Object getCatalogoRechazosKafka() {
+        return catalogoClient.get().uri("/v1/catalogo/rechazos-kafka").retrieve().body(Object.class);
+    }
 }

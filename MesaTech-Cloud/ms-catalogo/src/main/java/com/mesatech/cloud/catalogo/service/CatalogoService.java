@@ -5,6 +5,8 @@ import com.mesatech.cloud.catalogo.dto.PrioridadDto;
 import com.mesatech.cloud.catalogo.entity.Categoria;
 import com.mesatech.cloud.catalogo.entity.Prioridad;
 import com.mesatech.cloud.catalogo.exception.ApiException;
+import com.mesatech.cloud.catalogo.kafka.CatalogoKafkaProducer;
+import com.mesatech.cloud.catalogo.kafka.PrioridadNombreCambiadaEvent;
 import com.mesatech.cloud.catalogo.publisher.RabbitPublisher;
 import com.mesatech.cloud.catalogo.repository.CategoriaRepository;
 import com.mesatech.cloud.catalogo.repository.PrioridadRepository;
@@ -14,9 +16,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 @Service
 public class CatalogoService {
@@ -24,13 +28,16 @@ public class CatalogoService {
     private final CategoriaRepository categoriaRepository;
     private final PrioridadRepository prioridadRepository;
     private final RabbitPublisher rabbitPublisher;
+    private final CatalogoKafkaProducer kafkaProducer;
 
     public CatalogoService(CategoriaRepository categoriaRepository, 
                            PrioridadRepository prioridadRepository,
-                           RabbitPublisher rabbitPublisher) {
+                           RabbitPublisher rabbitPublisher,
+                           CatalogoKafkaProducer kafkaProducer) {
         this.categoriaRepository = categoriaRepository;
         this.prioridadRepository = prioridadRepository;
         this.rabbitPublisher = rabbitPublisher;
+        this.kafkaProducer = kafkaProducer;
     }
 
     public List<Object> getCatalogo() {
@@ -112,15 +119,34 @@ public class CatalogoService {
         Prioridad prioridad = prioridadRepository.findById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Prioridad no encontrada"));
 
-        if (!Objects.equals(prioridad.getNombre(), dto.getNombre().trim())
-                && prioridadRepository.findByNombre(dto.getNombre().trim()).isPresent()) {
+        String nombreAnterior = prioridad.getNombre();
+        String nombreNuevoRaw = dto.getNombre();
+        String nombreNuevo = nombreNuevoRaw.trim();
+
+        if (!nombreAnterior.equalsIgnoreCase(nombreNuevo)
+                && prioridadRepository.findByNombre(nombreNuevo).isPresent()) {
             throw new ApiException(HttpStatus.CONFLICT, "La prioridad ya existe");
         }
 
-        prioridad.setNombre(dto.getNombre().trim());
+        prioridad.setNombre(nombreNuevo);
         prioridad.setNivel(dto.getNivel());
         prioridad.setActivo(Boolean.TRUE.equals(dto.getActivo()));
-        return toPrioridadDto(prioridadRepository.save(prioridad));
+        Prioridad guardada = prioridadRepository.save(prioridad);
+
+        if (!Objects.equals(nombreAnterior, nombreNuevoRaw)) {
+            PrioridadNombreCambiadaEvent event = new PrioridadNombreCambiadaEvent(
+                    "evt-pri-" + UUID.randomUUID().toString().substring(0, 8),
+                    "PRIORIDAD_NOMBRE_CAMBIADO",
+                    Instant.now(),
+                    guardada.getId(),
+                    nombreAnterior,
+                    nombreNuevoRaw,
+                    guardada.getNivel()
+            );
+            kafkaProducer.publicarPrioridadCambiada(event);
+        }
+
+        return toPrioridadDto(guardada);
     }
 
     @Transactional
