@@ -1,0 +1,23 @@
+# Evidencia real capturada: 2026-12-05T07:21:05.581Z (UTC)
+# Comando: rabbitmqctl list_exchanges / list_queues / list_bindings / list_permissions -p mesatech
+
+Listing exchanges for vhost mesatech ...
+name	type	durable
+catalogo.exchange	direct	true
+	direct	true
+
+Timeout: 60.0 seconds ...
+Listing queues for vhost mesatech ...
+name	durable	messages_ready	consumers
+solicitudes.catalogo.queue	true	0	1
+
+Listing bindings for vhost mesatech...
+source_name	destination_name	routing_key
+	solicitudes.catalogo.queue	solicitudes.catalogo.queue
+catalogo.exchange	solicitudes.catalogo.queue	categoria.creada
+
+Listing permissions for vhost "mesatech" ...
+user	configure	write	read
+admin_mesatech	.*	.*	.*
+publicador_catalogo	^catalogo\.exchange$	^catalogo\.exchange$	^$
+consumidor_solicitudes	^solicitudes\.catalogo\.queue$	^$	^solicitudes\.catalogo\.queue$

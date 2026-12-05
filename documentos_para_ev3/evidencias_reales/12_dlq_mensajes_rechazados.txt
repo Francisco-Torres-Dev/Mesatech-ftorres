@@ -1,0 +1,6 @@
+# Evidencia real capturada: 2026-12-05T07:21:38.735Z (UTC)
+# Comando: kafka-console-consumer mesatech.eventos.dlq --from-beginning
+
+Partition:2	Offset:0	101	{   "eventId": "evt-sol-err-001",   "eventType": "SOLICITUD_CREADA",   "occurredAt": "2026-12-04T18:00:05Z",   "solicitudId": -5,   "titulo": "Caida de enlace VPN",   "categoriaId": 3,   "prioridadId": 3,   "prioridadNombre": "URGENTE_NO_EXISTE",   "prioridadNivel": 9 } 
+Partition:2	Offset:1	101	{   "eventId": "evt-est-err-001",   "eventType": "SOLICITUD_ESTADO_CAMBIADO",   "occurredAt": "2026-12-04T18:01:05Z",   "solicitudId": 101,   "estadoAnterior": "EN_PROCESO",   "estadoNuevo": "ARCHIVADA_INEXISTENTE",   "observacion": "Estado fuera del dominio permitido" } 
+Partition:2	Offset:2	3	{   "eventId": "evt-pri-err-001",   "eventType": "PRIORIDAD_NOMBRE_CAMBIADO",   "occurredAt": "2026-12-04T18:02:05Z",   "prioridadId": 3,   "nombreAnterior": "ALTA",   "nombreNuevo": "",   "nivel": 10 } 

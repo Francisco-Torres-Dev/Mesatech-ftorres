@@ -1,0 +1,44 @@
+# Evidencia real capturada: 2026-12-05T07:21:10.677Z (UTC)
+# Comando: SELECT categorias en RDS Catalogo (EC2-3) vs RDS Solicitudes (EC2-4)
+
+--- RDS CATALOGO (propietario ms-catalogo) ---
+ id |     nombre     |               descripcion                
+----+----------------+------------------------------------------
+  1 | Hardware       | Fallas de equipos y periféricos
+  2 | Software       | Errores de aplicaciones y sistemas
+  3 | Redes          | Problemas de conectividad y enrutamiento
+  4 | Ciberseguridad | Incidentes de seguridad y firewall
+  5 | Cloud AWS      | Infraestructura EC2, RDS y Kafka
+(5 rows)
+
+                    List of relations
+ Schema |            Name             | Type  |  Owner   
+--------+-----------------------------+-------+----------
+ public | auditoria_prioridades_kafka | table | mesatech
+ public | categorias                  | table | mesatech
+ public | prioridades                 | table | mesatech
+ public | rechazos_kafka_catalogo     | table | mesatech
+(4 rows)
+
+
+--- RDS SOLICITUDES (propietario ms-solicitudes) ---
+ id |  nombre   |                 descripcion                  
+----+-----------+----------------------------------------------
+  1 | Hardware  | Fallas de equipos y periféricos
+  2 | Software  | Errores de aplicaciones y sistemas
+  3 | Redes     | Problemas de conectividad y enrutamiento
+  5 | Cloud AWS | Sincronizada vía RabbitMQ (CATEGORIA_CREADA)
+(4 rows)
+
+                   List of relations
+ Schema |            Name            | Type  |  Owner   
+--------+----------------------------+-------+----------
+ public | categorias                 | table | mesatech
+ public | historial_estado_kafka     | table | mesatech
+ public | prioridades                | table | mesatech
+ public | rechazos_kafka_solicitudes | table | mesatech
+ public | seguimiento_atencion       | table | mesatech
+ public | solicitudes                | table | mesatech
+ public | usuarios                   | table | mesatech
+(7 rows)
+

@@ -1,0 +1,13 @@
+# Evidencia real capturada: 2026-12-05T07:21:15.507Z (UTC)
+# Comando: SELECT * FROM historial_estado_kafka (RDS Solicitudes)
+
+ id |     event_id     | solicitud_id | estado_anterior | estado_nuevo |  estado_atencion  | particion | offset_msg 
+----+------------------+--------------+-----------------+--------------+-------------------+-----------+------------
+  1 | evt-est-ed3682b8 |            1 | CREADA          | ASIGNADA     | EN_SEGUIMIENTO    |         0 |          0
+  2 | evt-est-1a107161 |            1 | ASIGNADA        | EN_PROCESO   | EN_SEGUIMIENTO    |         0 |          1
+  3 | evt-est-0fc7f8db |            1 | EN_PROCESO      | RESUELTA     | SALIO_DE_ATENCION |         0 |          2
+  4 | evt-est-a4fd4f3f |            2 | CREADA          | ASIGNADA     | EN_SEGUIMIENTO    |         2 |          0
+  5 | evt-est-13752996 |            2 | ASIGNADA        | EN_PROCESO   | EN_SEGUIMIENTO    |         2 |          1
+  6 | evt-est-demo-001 |          101 | EN_PROCESO      | RESUELTA     | SALIO_DE_ATENCION |         2 |          3
+(6 rows)
+

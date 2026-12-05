@@ -1,0 +1,21 @@
+# Evidencia real capturada: 2026-12-05T07:20:59.249Z (UTC)
+# Comando: kafka-consumer-groups.sh --describe (3 grupos)
+
+=== ms-solicitudes-seguimiento-group ===
+
+GROUP                            TOPIC                        PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                                      HOST            CLIENT-ID
+ms-solicitudes-seguimiento-group mesatech.solicitudes.creadas 2          19              19              0               consumer-ms-solicitudes-seguimiento-group-3-891dbe90-2d65-410e-8a8e-f5d9de0f3625 /172.31.43.176  consumer-ms-solicitudes-seguimiento-group-3
+ms-solicitudes-seguimiento-group mesatech.solicitudes.creadas 0          26              26              0               consumer-ms-solicitudes-seguimiento-group-1-614b10c5-7eda-4b2e-a85b-0888a8fdc69c /172.31.43.176  consumer-ms-solicitudes-seguimiento-group-1
+ms-solicitudes-seguimiento-group mesatech.solicitudes.creadas 1          23              23              0               consumer-ms-solicitudes-seguimiento-group-2-c6a8ff19-7c6c-4f7e-9001-bd7cd7143d7f /172.31.43.176  consumer-ms-solicitudes-seguimiento-group-2
+=== ms-solicitudes-historial-group ===
+
+GROUP                          TOPIC                       PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                                    HOST            CLIENT-ID
+ms-solicitudes-historial-group mesatech.solicitudes.estado 1          -               0               -               consumer-ms-solicitudes-historial-group-5-b7699347-3b9a-4ccb-a926-30df29942910 /172.31.43.176  consumer-ms-solicitudes-historial-group-5
+ms-solicitudes-historial-group mesatech.solicitudes.estado 2          4               4               0               consumer-ms-solicitudes-historial-group-6-358137c0-0071-4c3e-9bc8-5873b919cfbb /172.31.43.176  consumer-ms-solicitudes-historial-group-6
+ms-solicitudes-historial-group mesatech.solicitudes.estado 0          3               3               0               consumer-ms-solicitudes-historial-group-4-f674365b-e6f7-4d58-9e7d-95ed5f2a49c0 /172.31.43.176  consumer-ms-solicitudes-historial-group-4
+=== ms-catalogo-auditoria-group ===
+
+GROUP                       TOPIC                         PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                                 HOST            CLIENT-ID
+ms-catalogo-auditoria-group mesatech.catalogo.prioridades 0          4               4               0               consumer-ms-catalogo-auditoria-group-1-0f8679d5-6720-4167-a367-b208b9e163fd /172.31.40.127  consumer-ms-catalogo-auditoria-group-1
+ms-catalogo-auditoria-group mesatech.catalogo.prioridades 1          -               0               -               consumer-ms-catalogo-auditoria-group-2-e1272a61-90da-4b3a-9982-943352a08c91 /172.31.40.127  consumer-ms-catalogo-auditoria-group-2
+ms-catalogo-auditoria-group mesatech.catalogo.prioridades 2          6               6               0               consumer-ms-catalogo-auditoria-group-3-5e0d8b58-adb4-40d0-a866-0cea6931b35e /172.31.40.127  consumer-ms-catalogo-auditoria-group-3

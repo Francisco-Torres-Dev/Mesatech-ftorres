@@ -1,0 +1,25 @@
+# Evidencia real capturada: 2026-12-05T07:20:43.661Z (UTC)
+# Comando: systemctl is-active en EC2-2, EC2-3, EC2-4 + docker ps en EC2-5 y EC2-6
+
+--- EC2-2 BFF ---
+ip-172-31-32-233
+active
+
+--- EC2-3 Catalogo ---
+ip-172-31-40-127
+active
+
+--- EC2-4 Solicitudes ---
+ip-172-31-43-176
+active
+
+--- EC2-5 RabbitMQ ---
+ip-172-31-46-165
+NAMES               IMAGE                             STATUS                 PORTS
+mesatech-rabbitmq   rabbitmq:3.13-management-alpine   Up 2 hours (healthy)   4369/tcp, 5671/tcp, 0.0.0.0:5672->5672/tcp, [::]:5672->5672/tcp, 15671/tcp, 15691-15692/tcp, 25672/tcp, 0.0.0.0:15672->15672/tcp, [::]:15672->15672/tcp
+
+--- EC2-6 Kafka ---
+ip-172-31-47-221
+NAMES               IMAGE                           STATUS       PORTS
+mesatech-kafka-ui   provectuslabs/kafka-ui:latest   Up 2 hours   0.0.0.0:8088->8080/tcp, [::]:8088->8080/tcp
+mesatech-kafka      apache/kafka:3.8.0              Up 2 hours   0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp

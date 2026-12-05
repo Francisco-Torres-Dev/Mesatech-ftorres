@@ -1,0 +1,32 @@
+# Evidencia real capturada: 2026-12-05T07:21:22.363Z (UTC)
+# Comando: SELECT * FROM rechazos_kafka_solicitudes / rechazos_kafka_catalogo
+
+--- RDS SOLICITUDES ---
+    event_id     |            topico            | particion | offset_msg | record_key |                    campo                     |                                                                                  motivo                                                                                   
+-----------------+------------------------------+-----------+------------+------------+----------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ evt-sol-err-001 | mesatech.solicitudes.creadas |         2 |          2 | 101        | solicitudId, prioridadNombre, prioridadNivel | solicitudId: solicitudId debe ser un entero positivo | prioridadNombre: prioridadNombre debe ser BAJA, MEDIA, ALTA o CRITICA | prioridadNivel: prioridadNivel máximo es 4
+ evt-est-err-001 | mesatech.solicitudes.estado  |         2 |          2 | 101        | estadoNuevo                                  | estadoNuevo: estadoNuevo no pertenece al dominio de estados
+(2 rows)
+
+ escrituras_evento_invalido 
+----------------------------
+                          0
+(1 row)
+
+     event_id     | solicitud_id | tipo_atencion | particion | offset_msg 
+------------------+--------------+---------------+-----------+------------
+ evt-sol-demo-001 |          101 | PREFERENTE    |         2 |          3
+(1 row)
+
+
+--- RDS CATALOGO ---
+    event_id     |            topico             | particion | offset_msg | record_key |       campo        |                                                                   motivo                                                                   
+-----------------+-------------------------------+-----------+------------+------------+--------------------+--------------------------------------------------------------------------------------------------------------------------------------------
+ evt-pri-err-001 | mesatech.catalogo.prioridades |         2 |          4 | 3          | nivel, nombreNuevo | nivel: nivel máximo permitido es 4 | nombreNuevo: nombreNuevo debe tener entre 2 y 80 caracteres | nombreNuevo: nombreNuevo es obligatorio
+(1 row)
+
+     event_id     | prioridad_id |   clasificacion   | particion | offset_msg 
+------------------+--------------+-------------------+-----------+------------
+ evt-pri-demo-001 |            3 | REQUIERE_REVISION |         2 |          5
+(1 row)
+

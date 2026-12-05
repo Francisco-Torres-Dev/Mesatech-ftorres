@@ -1,0 +1,20 @@
+# Evidencia real capturada: 2026-12-05T07:21:13.034Z (UTC)
+# Comando: SELECT * FROM seguimiento_atencion (RDS Solicitudes)
+
+ id |     event_id     | solicitud_id | tipo_atencion | prioridad_nombre |            topico            | particion | offset_msg 
+----+------------------+--------------+---------------+------------------+------------------------------+-----------+------------
+  1 | evt-sol-e0c7f592 |            1 | NORMAL        | BAJA             | mesatech.solicitudes.creadas |         0 |          0
+  2 | evt-sol-231301f2 |            2 | PREFERENTE    | CRITICA          | mesatech.solicitudes.creadas |         2 |          0
+  3 | evt-sol-46cfdf78 |            3 | NORMAL        | MEDIA            | mesatech.solicitudes.creadas |         2 |          1
+  4 | evt-sol-ba401d88 |            4 | PREFERENTE    | ALTA             | mesatech.solicitudes.creadas |         1 |          0
+  5 | evt-sol-8de5254b |            5 | PREFERENTE    | ALTA             | mesatech.solicitudes.creadas |         0 |          1
+  6 | evt-sol-a51938f5 |            6 | PREFERENTE    | ALTA             | mesatech.solicitudes.creadas |         1 |          1
+  7 | evt-sol-demo-001 |          101 | PREFERENTE    | ALTA             | mesatech.solicitudes.creadas |         2 |          3
+(7 rows)
+
+ tipo_atencion | count 
+---------------+-------
+ PREFERENTE    |    35
+ NORMAL        |    32
+(2 rows)
+

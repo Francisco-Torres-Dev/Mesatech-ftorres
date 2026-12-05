@@ -1,0 +1,16 @@
+# Evidencia real capturada: 2026-12-05T07:21:17.884Z (UTC)
+# Comando: SELECT * FROM auditoria_prioridades_kafka (RDS Catalogo)
+
+ id |     event_id     | prioridad_id | nombre_anterior |   nombre_nuevo   |   clasificacion    | requiere_revision | particion | offset_msg 
+----+------------------+--------------+-----------------+------------------+--------------------+-------------------+-----------+------------
+  1 | evt-pri-5410d9c3 |            1 | BAJA            |   baja           | CORRECCION_FORMATO | f                 |         0 |          0
+  2 | evt-pri-71c4630b |            2 | MEDIA           | MODERADA         | REQUIERE_REVISION  | t                 |         2 |          0
+  3 | evt-pri-1271313c |            2 | MODERADA        | MEDIA            | REQUIERE_REVISION  | t                 |         2 |          1
+  4 | evt-pri-59921ed9 |            1 | baja            | BAJA             | CORRECCION_FORMATO | f                 |         0 |          1
+  5 | evt-pri-689ca27a |            1 | BAJA            |   baja           | CORRECCION_FORMATO | f                 |         0 |          2
+  6 | evt-pri-cf4f1513 |            2 | MEDIA           | MODERADA         | REQUIERE_REVISION  | t                 |         2 |          2
+  7 | evt-pri-eff65afd |            2 | MODERADA        | MEDIA            | REQUIERE_REVISION  | t                 |         2 |          3
+  8 | evt-pri-bb2ad1c4 |            1 | baja            | BAJA             | CORRECCION_FORMATO | f                 |         0 |          3
+  9 | evt-pri-demo-001 |            3 | ALTA            | URGENCIA_CRITICA | REQUIERE_REVISION  | t                 |         2 |          5
+(9 rows)
+

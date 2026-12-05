@@ -1,0 +1,12 @@
+# Evidencia real capturada: 2026-12-05T07:21:27.181Z (UTC)
+# Comando: grep evt-sol-demo-001 / evt-sol-err-001 / evt-est-0fc7f8db en /home/ubuntu/operacion.jsonl
+
+--- EC2-4 ms-solicitudes ---
+{"timestampUtc":"2026-12-04T23:58:40.093846497Z","level":"INFO","service":"ms-solicitudes","group":"producer","topic":"mesatech.solicitudes.estado","partition":0,"offset":2,"key":"1","eventId":"evt-est-0fc7f8db","resultado":"ENVIO_CONFIRMADO"}
+{"timestampUtc":"2026-12-04T23:58:40.102615644Z","level":"INFO","service":"ms-solicitudes","group":"ms-solicitudes-historial-group","topic":"mesatech.solicitudes.estado","partition":0,"offset":2,"key":"1","eventId":"evt-est-0fc7f8db","resultado":"PROCESADO_OK","detalle":"estadoAtencion=SALIO_DE_ATENCION, EN_PROCESO->RESUELTA"}
+{"timestampUtc":"2026-12-05T00:04:03.590376926Z","level":"WARN","service":"ms-solicitudes","group":"ms-solicitudes-seguimiento-group","topic":"mesatech.solicitudes.creadas","partition":2,"offset":2,"key":"101","eventId":"evt-sol-err-001","resultado":"RECHAZADO_DTO","detalle":"campo=solicitudId, prioridadNombre, prioridadNivel, motivo=solicitudId: solicitudId debe ser un entero positivo | prioridadNombre: prioridadNombre debe ser BAJA, MEDIA, ALTA o CRITICA | prioridadNivel: prioridadNivel máximo es 4"}
+{"timestampUtc":"2026-12-05T00:04:03.615663379Z","level":"INFO","service":"ms-solicitudes","group":"ms-solicitudes-seguimiento-group","topic":"mesatech.solicitudes.creadas","partition":2,"offset":3,"key":"101","eventId":"evt-sol-demo-001","resultado":"PROCESADO_OK","detalle":"tipoAtencion=PREFERENTE, solicitudId=101"}
+
+--- EC2-3 ms-catalogo ---
+{"timestampUtc":"2026-12-05T00:04:09.193338058Z","level":"WARN","service":"ms-catalogo","group":"ms-catalogo-auditoria-group","topic":"mesatech.catalogo.prioridades","partition":2,"offset":4,"key":"3","eventId":"evt-pri-err-001","resultado":"RECHAZADO_DTO","detalle":"campo=nivel, nombreNuevo, motivo=nivel: nivel máximo permitido es 4 | nombreNuevo: nombreNuevo debe tener entre 2 y 80 caracteres | nombreNuevo: nombreNuevo es obligatorio"}
+{"timestampUtc":"2026-12-05T00:04:09.296627419Z","level":"INFO","service":"ms-catalogo","group":"ms-catalogo-auditoria-group","topic":"mesatech.catalogo.prioridades","partition":2,"offset":5,"key":"3","eventId":"evt-pri-demo-001","resultado":"PROCESADO_OK","detalle":"clasificacion=REQUIERE_REVISION, prioridadId=3"}
