@@ -28,10 +28,10 @@ public class SecurityConfig {
     private static final String EXPECTED_AUDIENCE = "964cf08d-0742-47e1-bdf7-1b912dc8b506";
     private static final String EXPECTED_APPLICATION_ID_URI = "api://964cf08d-0742-47e1-bdf7-1b912dc8b506";
     private static final String REQUIRED_SCOPE = "SCOPE_access_as_user";
-        private static final List<String> EXPECTED_ISSUERS = List.of(
-            "https://login.microsoftonline.com/2b28c657-3169-48ee-91b9-d36cede4fe70/v2.0",
-            "https://sts.windows.net/2b28c657-3169-48ee-91b9-d36cede4fe70/"
-        );
+    private static final List<String> EXPECTED_ISSUERS = List.of(
+        "https://login.microsoftonline.com/2b28c657-3169-48ee-91b9-d36cede4fe70/v2.0",
+        "https://sts.windows.net/2b28c657-3169-48ee-91b9-d36cede4fe70/"
+    );
 
     @Value("${spring.security.oauth2.resourceserver.jwt.issuer-uri}")
     private String issuerUri;
@@ -48,7 +48,7 @@ public class SecurityConfig {
             EXPECTED_ISSUERS::contains
         );
         OAuth2TokenValidator<Jwt> audienceValidator = new JwtClaimValidator<List<String>>(
-                "aud",
+            "aud",
             audience -> audience != null
                 && (audience.contains(EXPECTED_AUDIENCE)
                 || audience.contains(EXPECTED_APPLICATION_ID_URI))
@@ -65,13 +65,13 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(List.of(
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "https://task-interstate-topic-optimal.trycloudflare.com",
-    "https://members-introductory-programmer-see.trycloudflare.com"
-));
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "http://3.213.18.240",
+            "https://3.213.18.240.sslip.io"
+        ));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
-        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept", "Origin"));
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
@@ -95,4 +95,3 @@ public class SecurityConfig {
         return http.build();
     }
 }
-
